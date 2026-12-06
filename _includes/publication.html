@@ -1,84 +1,44 @@
-<div class="publication{% if include.pub.representative == true %} publication--representative{% endif %} flex flex-col md:flex-row gap-6 py-6">
-  <!-- Thumbnail -->
-  <div class="w-full md:w-1/5 flex-shrink-0">
-    <div class="publication-mousecell relative overflow-hidden rounded-lg aspect-square">
-      <img src="{{ '/images/' | append: include.pub.image | relative_url }}"
-           alt="{{ include.pub.title }}"
-           class="w-full h-full object-cover">
-      {% if include.pub.image_mouseover %}
-      <video src="{{ '/images/' | append: include.pub.image_mouseover | relative_url }}"
-             class="absolute inset-0 w-full h-full object-cover hidden"
-             preload="none" loop muted playsinline></video>
-      {% endif %}
-    </div>
+{% assign p = include.pub %}
+<article class="k-pub{% if p.representative == true %} k-pub--rep{% endif %}">
+  <div class="k-pub__thumb k-frame k-steps k-media{% if p.image_mouseover %} k-hover-video{% endif %}">
+    <img src="{{ '/images/' | append: p.image | relative_url }}" alt="" loading="lazy">
+    {% if p.image_mouseover %}
+    <video data-src="{{ '/images/' | append: p.image_mouseover | relative_url }}" preload="none" loop muted playsinline aria-hidden="true"></video>
+    {% endif %}
   </div>
 
-  <!-- Content -->
-  <div class="flex-1">
-    <h3 class="font-serif text-xl font-semibold">
-      {% if include.pub.representative == true %}<span class="sr-only">Representative work: </span>{% endif %}
-      <a href="{{ include.pub.project_page }}" class="text-text hover:text-text-body no-underline">
-        {{ include.pub.title }}
-      </a>
-    </h3>
+  <div class="k-pub__body">
+    {% if p.representative == true %}
+    <p class="k-flag"><span class="k-sprite" data-sprite="star"></span>Representative work</p>
+    {% endif %}
+    <h3 class="k-pub__title"><a href="{{ p.project_page }}">{{ p.title }}</a></h3>
 
-    <!-- Authors -->
-    <p class="text-text-body text-sm mt-1.5">
-      {% for author_id in include.pub.authors %}
+    <p class="k-pub__authors">
+      {% for author_id in p.authors %}
         {% assign author = site.data.authors[author_id] %}
-        {% if author.is_me %}
-          <span class="font-semibold text-text">{{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}</span>{% unless forloop.last %}, {% endunless %}
-        {% elsif author.website %}
-          <a href="{{ author.website }}" class="hover:text-text">{{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}</a>{% unless forloop.last %}, {% endunless %}
-        {% else %}
-          <span>{{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}</span>{% unless forloop.last %}, {% endunless %}
-        {% endif %}
+        {% capture author_name %}{{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}{% endcapture %}
+        {% if author.is_me %}<strong class="k-me">{{ author_name }}</strong>{% elsif author.website %}<a href="{{ author.website }}">{{ author_name }}</a>{% else %}<span>{{ author_name }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}
       {% endfor %}
-      {% if include.pub.with_collaborators %}
-        <span class="text-text-muted">
-          with collaborators at <a href="{{ include.pub.with_collaborators.url }}" class="hover:text-text">{{ include.pub.with_collaborators.name }}</a>
-        </span>
+      {% if p.with_collaborators %}
+        <span class="k-muted">with collaborators at <a href="{{ p.with_collaborators.url }}">{{ p.with_collaborators.name }}</a></span>
       {% endif %}
     </p>
 
-    <!-- Venue & Awards -->
-    <p class="text-text-muted text-sm mt-1">
-      {{ include.pub.venue }}
-      {% if include.pub.role %}
-        <span class="text-text font-semibold ml-2">{{ include.pub.role }}</span>
-      {% endif %}
-      {% for award in include.pub.awards %}
-        <span class="text-text font-semibold ml-2">{{ award }}</span>
-      {% endfor %}
+    <p class="k-pub__venue">
+      <span class="k-meta k-tabular">{{ p.venue }}</span>
+      {% if p.role %}<span class="k-label k-label--strong">{{ p.role }}</span>{% endif %}
+      {% for award in p.awards %}<span class="k-label k-label--strong">{{ award }}</span>{% endfor %}
     </p>
 
-    <!-- Description -->
-    <p class="text-text-body mt-3">{{ include.pub.description }}</p>
+    <p class="k-pub__desc">{{ p.description }}</p>
 
-    <!-- Links -->
-    <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-sm">
-      {% if include.pub.project_page %}
-      <a href="{{ include.pub.project_page }}" class="inline-flex items-center text-text-muted hover:text-text no-underline">
-        {% include icons/globe.html class="w-4 h-4 mr-1" %}
-        Project
-      </a>
+    <ul class="k-pub__links">
+      {% if p.project_page %}<li><a class="k-ctl k-ctl--sm k-press" href="{{ p.project_page }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="globe"></span>Project</span></a></li>{% endif %}
+      {% if p.arxiv %}
+      <li><a class="k-ctl k-ctl--sm k-press" href="https://arxiv.org/pdf/{{ p.arxiv }}.pdf"><span class="k-ctl__face"><span class="k-sprite" data-sprite="paper"></span>PDF</span></a></li>
+      <li><a class="k-ctl k-ctl--sm k-press" href="https://arxiv.org/abs/{{ p.arxiv }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="arrow"></span>arXiv</span></a></li>
       {% endif %}
-      {% if include.pub.arxiv %}
-      <a href="https://arxiv.org/pdf/{{ include.pub.arxiv }}.pdf" class="inline-flex items-center text-text-muted hover:text-text no-underline">
-        {% include icons/document.html class="w-4 h-4 mr-1" %}
-        PDF
-      </a>
-      <a href="https://arxiv.org/abs/{{ include.pub.arxiv }}" class="inline-flex items-center text-text-muted hover:text-text no-underline">
-        <i class="ai ai-arxiv mr-1"></i>
-        arXiv
-      </a>
-      {% endif %}
-      {% if include.pub.github %}
-      <a href="https://github.com/{{ include.pub.github }}" class="inline-flex items-center text-text-muted hover:text-text no-underline">
-        {% include icons/github.html class="w-4 h-4 mr-1" %}
-        Code
-      </a>
-      {% endif %}
-    </div>
+      {% if p.github %}<li><a class="k-ctl k-ctl--sm k-press" href="https://github.com/{{ p.github }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="term"></span>Code</span></a></li>{% endif %}
+    </ul>
   </div>
-</div>
+</article>

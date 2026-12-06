@@ -1,23 +1,13 @@
-<header class="py-4 bg-surface">
-  <div class="max-w-4xl mx-auto px-6">
-    <nav class="flex items-center justify-center">
-      <ul class="flex items-center gap-6 text-sm font-sans">
-        <li>
-          <a href="{{ '/' | relative_url }}" class="text-text-muted no-underline hover:text-text {% if page.url == '/' %}text-text font-bold{% endif %}">
-            Home
-          </a>
-        </li>
-        <li>
-          <a href="{{ '/cv/' | relative_url }}" class="text-text-muted no-underline hover:text-text {% if page.url == '/cv/' %}text-text font-bold{% endif %}">
-            CV
-          </a>
-        </li>
-        <li>
-          <a href="{{ '/blog/' | relative_url }}" class="text-text-muted no-underline hover:text-text {% if page.url contains '/blog' or page.layout == 'post' %}text-text font-bold{% endif %}">
-            Blog
-          </a>
-        </li>
-      </ul>
-    </nav>
-  </div>
+<header class="k-nav">
+  <a class="k-brand k-press" href="{{ '/' | relative_url }}">
+    <span class="k-ctl__face"><span class="k-sprite k-sprite--lg" data-sprite="cube"></span><span class="k-brand__name">{{ site.name | downcase }}</span></span>
+  </a>
+  <nav aria-label="Primary">
+    <ul class="k-nav__list">
+      <li><a class="k-nav__link k-press{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}><span class="k-ctl__face"><span class="k-sprite" data-sprite="home"></span>Home</span></a></li>
+      <li><a class="k-nav__link k-press{% if page.url == '/cv/' %} is-current{% endif %}" href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}><span class="k-ctl__face"><span class="k-sprite" data-sprite="doc"></span>CV</span></a></li>
+      {% assign in_blog = false %}{% if page.url contains '/blog' or page.layout == 'post' %}{% assign in_blog = true %}{% endif %}
+      <li><a class="k-nav__link k-press{% if in_blog %} is-current{% endif %}" href="{{ '/blog/' | relative_url }}"{% if in_blog %} aria-current="page"{% endif %}><span class="k-ctl__face"><span class="k-sprite" data-sprite="pencil"></span>Blog</span></a></li>
+    </ul>
+  </nav>
 </header>

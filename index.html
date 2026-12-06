@@ -3,71 +3,38 @@ layout: default
 title: Keunhong Park
 ---
 
-<!-- Hero Section -->
-<section class="py-12 md:py-16 bg-surface">
-  <div class="max-w-4xl mx-auto px-6">
-    <div class="flex flex-col items-center text-center md:text-left md:flex-row md:items-start gap-8">
-      <!-- Portrait -->
-      <div class="flex-shrink-0">
-        <img src="{{ '/images/portrait.jpg' | relative_url }}"
-             alt="{{ site.name }}"
-             class="w-48 h-48 md:w-56 md:h-56 object-cover">
-      </div>
+<section class="k-hero">
+  <div class="k-hero__portrait k-frame k-steps k-portrait">
+    <img src="{{ '/images/portrait.jpg' | relative_url }}" alt="{{ site.name }}" width="216" height="216">
+  </div>
 
-      <!-- Bio -->
-      <div class="flex-1">
-        <h1 class="font-display text-3xl md:text-4xl font-semibold text-text">
-          Hello, I'm {{ site.name }}
-        </h1>
-        <div class="text-text-body mt-4 max-w-prose leading-relaxed prose">
-          {{ site.description | markdownify }}
-        </div>
-
-        <!-- Links -->
-        <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-6">
-          <a href="{{ '/cv/' | relative_url }}" class="inline-flex items-center text-text-muted hover:text-text font-sans text-sm no-underline">
-            {% include icons/file.html class="w-4 h-4 mr-1.5" %}
-            CV
-          </a>
-
-          <a href="https://scholar.google.com/citations?user={{ site.google_scholar }}" class="inline-flex items-center text-text-muted hover:text-text font-sans text-sm no-underline">
-            <i class="ai ai-google-scholar mr-1.5"></i>
-            Scholar
-          </a>
-
-          <a href="https://github.com/{{ site.github_username }}" class="inline-flex items-center text-text-muted hover:text-text font-sans text-sm no-underline">
-            {% include icons/github.html class="w-4 h-4 mr-1.5" %}
-            GitHub
-          </a>
-
-          <a href="https://twitter.com/{{ site.twitter_username }}" class="inline-flex items-center text-text-muted hover:text-text font-sans text-sm no-underline">
-            {% include icons/twitter.html class="w-4 h-4 mr-1.5" %}
-            Twitter
-          </a>
-        </div>
-      </div>
+  <div class="k-hero__text">
+    <h1 class="k-h1">Hello, I'm {{ site.name }}</h1>
+    <div class="k-bio">
+      {{ site.description | markdownify }}
     </div>
+
+    <ul class="k-ctls">
+      <li><a href="{{ '/cv/' | relative_url }}" class="k-ctl k-press"><span class="k-ctl__face"><span class="k-sprite" data-sprite="doc"></span>CV</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user={{ site.google_scholar }}" class="k-ctl k-press"><span class="k-ctl__face"><span class="k-sprite" data-sprite="cap"></span>Scholar</span></a></li>
+      <li><a href="https://github.com/{{ site.github_username }}" class="k-ctl k-press"><span class="k-ctl__face"><span class="k-sprite" data-sprite="term"></span>GitHub</span></a></li>
+      <li><a href="https://twitter.com/{{ site.twitter_username }}" class="k-ctl k-press"><span class="k-ctl__face"><span class="k-sprite" data-sprite="chat"></span>Twitter</span></a></li>
+    </ul>
   </div>
 </section>
 
-<!-- Highlights Section -->
-<section class="relative py-12 md:py-16">
-  <!-- Background with faded edges -->
-  <div class="absolute inset-0 bg-surface-muted" style="mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);"></div>
-  <div class="relative max-w-4xl mx-auto px-6">
-    <h2 class="font-display text-2xl font-semibold text-text mb-8">Highlights</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {% for highlight in site.data.highlights %}
-        {% include highlight.html h=highlight %}
-      {% endfor %}
-    </div>
+<section class="k-section" id="highlights" aria-labelledby="highlights-title">
+  <h2 class="k-h2" id="highlights-title"><span class="k-h2__num">1</span>Highlights</h2>
+  <div class="k-hls">
+    {% for highlight in site.data.highlights %}
+      {% include highlight.html h=highlight %}
+    {% endfor %}
   </div>
 </section>
 
-<!-- Publications Section -->
-<section class="py-12 md:py-16 bg-surface">
-  <div class="max-w-4xl mx-auto px-6">
-    <h2 class="font-display text-2xl font-semibold text-text mb-8">Publications</h2>
+<section class="k-section" id="publications" aria-labelledby="publications-title">
+  <h2 class="k-h2" id="publications-title"><span class="k-h2__num">2</span>Publications</h2>
+  <div class="k-pubs">
     {% for pub in site.data.publications %}
       {% include publication.html pub=pub %}
     {% endfor %}
