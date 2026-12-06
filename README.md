@@ -3,11 +3,27 @@
 - Feel free to borrow this template.
 - Make sure to update all relevant fields in `_config.yml` and `_data`.
 
+## Content
+
+The home page and CV are built from the files in `_data`:
+
+- `highlights.yml`: a few headline cards at the top of the home page. Each
+  entry has `title`, `organization`, `date`, `url`, `description`, `image`
+  and optional `video`. Keep it short; the full list belongs below.
+- `industry_research.yml`: research released by a company rather than through
+  peer review, such as model launches and research blog posts. Each entry has
+  `title`, `organization`, `year`, `url`, `description` and `image`, plus
+  optional `image_mouseover` (a video shown on hover) and `role`.
+- `publications.yml`: peer-reviewed papers and preprints only. Each entry has
+  `title`, `authors` (ids from `authors.yml`), `venue`, `description`,
+  `project_page` and `image`, plus optional `image_mouseover`, `arxiv`,
+  `github`, `role` and `awards`.
+
 ## Representative works
 
-Add `representative: true` to a publication in `_data/publications.yml` to
-highlight its row and label it "Representative work". Omit the field or set it
-to `false` for a standard row.
+Add `representative: true` to an entry in `industry_research.yml` or
+`publications.yml` to highlight its row and label it "Representative work".
+Omit the field or set it to `false` for a standard row.
 
 ## Styles
 

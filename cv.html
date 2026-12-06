@@ -43,8 +43,22 @@ title: CV - Keunhong Park
   {% endfor %}
 </section>
 
+<section class="k-section k-section--cv" aria-labelledby="cv-industry">
+  <h2 class="k-h2" id="cv-industry"><span class="k-h2__num">3</span>Industry research</h2>
+  {% for item in site.data.industry_research %}
+  <div class="k-row">
+    <div class="k-row__main">
+      <p class="k-row__title"><a href="{{ item.url }}">{{ item.title }}</a></p>
+      {% if item.role %}<p class="k-row__desc">{{ item.role }}</p>{% endif %}
+      <p class="k-row__desc k-muted">{{ item.description }}</p>
+    </div>
+    <p class="k-row__aside k-meta k-tabular">{{ item.organization }}, {{ item.year }}</p>
+  </div>
+  {% endfor %}
+</section>
+
 <section class="k-section k-section--cv" aria-labelledby="cv-pubs">
-  <h2 class="k-h2" id="cv-pubs"><span class="k-h2__num">3</span>Publications</h2>
+  <h2 class="k-h2" id="cv-pubs"><span class="k-h2__num">4</span>Publications</h2>
   {% for publication in site.data.publications %}
   <div class="k-row">
     <div class="k-row__main">
@@ -54,9 +68,6 @@ title: CV - Keunhong Park
           {% assign author = site.data.authors[author_id] %}
           {% if author.is_me %}<strong class="k-me">{{ author.first_name | slice: 0 }}. {{ author.last_name }}</strong>{% else %}<a href="{{ author.website }}">{{ author.first_name | slice: 0 }}. {{ author.last_name }}</a>{% endif %}{% unless forloop.last %}, {% endunless %}
         {% endfor %}
-        {% if publication.with_collaborators %}
-          with collaborators at <a href="{{ publication.with_collaborators.url }}">{{ publication.with_collaborators.name }}</a>
-        {% endif %}
       </p>
       <p class="k-row__desc k-muted">{{ publication.description }}</p>
     </div>

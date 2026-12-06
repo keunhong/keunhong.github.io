@@ -1,0 +1,27 @@
+{% assign r = include.item %}
+<article class="k-pub{% if r.representative == true %} k-pub--rep{% endif %}">
+  <div class="k-pub__thumb k-frame k-steps k-media{% if r.image_mouseover %} k-hover-video{% endif %}">
+    <img src="{{ '/images/' | append: r.image | relative_url }}" alt="" loading="lazy">
+    {% if r.image_mouseover %}
+    <video data-src="{{ '/images/' | append: r.image_mouseover | relative_url }}" preload="none" loop muted playsinline aria-hidden="true"></video>
+    {% endif %}
+  </div>
+
+  <div class="k-pub__body">
+    {% if r.representative == true %}
+    <p class="k-flag"><span class="k-sprite" data-sprite="star"></span>Representative work</p>
+    {% endif %}
+    <h3 class="k-pub__title"><a href="{{ r.url }}">{{ r.title }}</a></h3>
+
+    <p class="k-pub__venue">
+      <span class="k-meta k-tabular">{{ r.organization }}, {{ r.year }}</span>
+      {% if r.role %}<span class="k-label k-label--strong">{{ r.role }}</span>{% endif %}
+    </p>
+
+    <p class="k-pub__desc">{{ r.description }}</p>
+
+    <ul class="k-pub__links">
+      <li><a class="k-ctl k-ctl--sm k-press" href="{{ r.url }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="globe"></span>Read more</span></a></li>
+    </ul>
+  </div>
+</article>
