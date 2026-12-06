@@ -1,0 +1,39 @@
+- id: frameboy
+  title: "Frameboy: Atlas in Real-time"
+  organization: "World Labs"
+  year: 2026
+  url: "https://www.worldlabs.ai/blog/atlas-realtime"
+  description: 'The successor to <a href="https://www.worldlabs.ai/blog/rtfm">RTFM</a>, an optimized version of Atlas that runs real-time at up to 15fps'
+  image: frameboy-before.png
+  image_mouseover: frameboy-after.mp4
+
+- id: atlas
+  representative: true
+  title: "Atlas: A World Model for Spatial Intelligence"
+  organization: "World Labs"
+  year: 2026
+  url: "https://www.worldlabs.ai/blog/atlas"
+  description: "A multimodal world model pretrained from scratch to generate, reconstruct, and simulate worlds from text, images, video, and 3D."
+  image: atlas-before.png
+  image_mouseover: atlas-after.mp4
+  role: "Project Lead"
+
+- id: rtfm
+  representative: true
+  title: "RTFM: Real-Time Frame Model"
+  organization: "World Labs"
+  year: 2025
+  url: "https://www.worldlabs.ai/blog/rtfm"
+  description: "A real-time, auto-regressive diffusion model renders persistent 3D worlds on a single GPU."
+  image: rtfm-before.png
+  image_mouseover: rtfm-after.mp4
+  role: "Project Lead"
+
+- id: google-3d-products
+  title: "Generating 3D Products"
+  organization: "Google Research"
+  year: 2025
+  url: "https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/"
+  description: "Transforming photos into shoppable 3D products."
+  image: google-3d-products.jpg
+  image_mouseover: google-3d-products.mp4

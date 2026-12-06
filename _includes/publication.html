@@ -19,9 +19,6 @@
         {% capture author_name %}{{ author.first_name }}{% if author.middle_name %} {{ author.middle_name }}{% endif %} {{ author.last_name }}{% endcapture %}
         {% if author.is_me %}<strong class="k-me">{{ author_name }}</strong>{% elsif author.website %}<a href="{{ author.website }}">{{ author_name }}</a>{% else %}<span>{{ author_name }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}
       {% endfor %}
-      {% if p.with_collaborators %}
-        <span class="k-muted">with collaborators at <a href="{{ p.with_collaborators.url }}">{{ p.with_collaborators.name }}</a></span>
-      {% endif %}
     </p>
 
     <p class="k-pub__venue">

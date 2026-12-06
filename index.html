@@ -32,8 +32,17 @@ title: Keunhong Park
   </div>
 </section>
 
+<section class="k-section" id="industry-research" aria-labelledby="industry-research-title">
+  <h2 class="k-h2" id="industry-research-title"><span class="k-h2__num">2</span>Industry research</h2>
+  <div class="k-pubs">
+    {% for item in site.data.industry_research %}
+      {% include industry-research.html item=item %}
+    {% endfor %}
+  </div>
+</section>
+
 <section class="k-section" id="publications" aria-labelledby="publications-title">
-  <h2 class="k-h2" id="publications-title"><span class="k-h2__num">2</span>Publications</h2>
+  <h2 class="k-h2" id="publications-title"><span class="k-h2__num">3</span>Publications</h2>
   <div class="k-pubs">
     {% for pub in site.data.publications %}
       {% include publication.html pub=pub %}

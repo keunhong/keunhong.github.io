@@ -1,31 +1,3 @@
-- id: frameboy
-  title: "Frameboy: Atlas in Real-time"
-  venue: "World Labs, 2026"
-  description: 'The successor to <a href="https://www.worldlabs.ai/blog/rtfm">RTFM</a>, an optimized version of Atlas that runs real-time at up to 15fps'
-  project_page: "https://www.worldlabs.ai/blog/atlas-realtime"
-  image: frameboy-before.png
-  image_mouseover: frameboy-after.mp4
-  authors:
-    - keunhong
-  with_collaborators:
-    name: "World Labs"
-    url: "https://worldlabs.ai"
-
-- id: atlas
-  representative: true
-  title: "Atlas: A World Model for Spatial Intelligence"
-  venue: "World Labs, 2026"
-  description: "A multimodal world model pretrained from scratch to generate, reconstruct, and simulate worlds from text, images, video, and 3D."
-  project_page: "https://www.worldlabs.ai/blog/atlas"
-  image: atlas-before.png
-  image_mouseover: atlas-after.mp4
-  role: "Project Lead"
-  authors:
-    - keunhong
-  with_collaborators:
-    name: "World Labs"
-    url: "https://worldlabs.ai"
-
 - id: modality-forcing
   title: "Modality Forcing for Scalable Spatial Generation"
   venue: "arXiv, 2026"
@@ -41,21 +13,6 @@
     - jichnowski
     - jcjohnson
     - keunhong
-
-- id: rtfm
-  representative: true
-  title: "RTFM: Real-Time Frame Model"
-  venue: "World Labs, 2025"
-  description: "A real-time, auto-regressive diffusion model renders persistent 3D worlds on a single GPU."
-  project_page: "https://www.worldlabs.ai/blog/rtfm"
-  image: rtfm-before.png
-  image_mouseover: rtfm-after.mp4
-  role: "Project Lead"
-  authors:
-    - keunhong
-  with_collaborators:
-    name: "World Labs"
-    url: "https://worldlabs.ai"
 
 - id: illuminerf
   title: "IllumiNeRF 3D Relighting without Inverse Rendering"
