@@ -1,6 +1,11 @@
+- company: AMD
+  description: Senior Director. Joined through AMD's acquisition of <a href="https://www.worldlabs.ai">World Labs</a>, continuing to lead model efforts.
+  dates: "Nov 2026 - (current)"
+  location: San Francisco, CA
+
 - company: World Labs
-  description: Founding Member leading pretraining efforts. Creator of <a href="https://www.worldlabs.ai/blog/rtfm">RTFM</a>.
-  dates: "Jan 2024 - (current)"
+  description: Founding Member leading pretraining efforts. Led development of <a href="https://www.worldlabs.ai/blog/atlas">Atlas</a> and <a href="https://www.worldlabs.ai/blog/rtfm">RTFM</a>. Acquired by AMD in Nov 2026.
+  dates: "Jan 2024 - Nov 2026"
   location: San Francisco, CA
 
 - company: Google
