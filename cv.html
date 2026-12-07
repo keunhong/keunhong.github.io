@@ -35,7 +35,7 @@ title: CV - Keunhong Park
   {% for job in site.data.employment %}
   <div class="k-row">
     <div class="k-row__main">
-      <p class="k-row__title">{{ job.company }}</p>
+      <p class="k-row__title">{{ job.company }}{% if job.title %} <span class="k-row__role">{{ job.title }}</span>{% endif %}</p>
       <p class="k-row__desc">{{ job.description }}</p>
     </div>
     <p class="k-row__aside k-meta k-tabular">{{ job.dates }}<br>{{ job.location }}</p>
