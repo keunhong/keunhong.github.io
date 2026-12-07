@@ -60,7 +60,7 @@
   --gutter: 48px;     /* red line (the sheet's left edge) to writing */
   --edge: 48px;       /* writing to the sheet's right edge */
   --content-x: var(--gutter);
-  --sheet-max: 1032px; /* 43 cells: 2 + 39 writing + 2 */
+  --sheet-max: 936px; /* 39 cells: 2 + 35 writing + 2 */
   --sheet-fixed: 168px; /* the part of the sheet that does not scale; see .k-sheet */
   --tuck: 72px;       /* how far the sheet slides under the floor */
 
@@ -221,7 +221,7 @@
  * Everything sits on the desk's 24px grid. The sheet is always an odd
  * number of cells wide, so its edges (and the red line) land on grid lines,
  * and the writing is laid out in whole cells: four highlight columns of
- * 9 cells with 1-cell gaps at full width. The sheet's top sits on a grid
+ * 8 cells with 1-cell gaps at full width. The sheet's top sits on a grid
  * line too, and its first row is a strip of punched holes, one every
  * other cell, like paper torn from a pad.
  */
