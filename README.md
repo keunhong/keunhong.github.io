@@ -10,6 +10,9 @@ The home page and CV are built from the files in `_data`:
 - `highlights.yml`: a few headline cards at the top of the home page. Each
   entry has `title`, `organization`, `date`, `url`, `description`, `image`
   and optional `video`. Keep it short; the full list belongs below.
+- `employment.yml`: jobs on the CV, newest first. Each entry has `company`,
+  `title` (your job title, shown after the employer), `description`, `dates`
+  and `location`.
 - `industry_research.yml`: research released by a company rather than through
   peer review, such as model launches and research blog posts. Each entry has
   `title`, `organization`, `year`, `url`, `description` and `image`, plus

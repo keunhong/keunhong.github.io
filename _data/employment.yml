@@ -1,52 +1,60 @@
 - company: AMD
-  description: Senior Director. Joined through AMD's acquisition of <a href="https://www.worldlabs.ai">World Labs</a>, continuing to lead model efforts.
+  title: Senior Director
+  description: Joined through AMD's acquisition of <a href="https://www.worldlabs.ai">World Labs</a>, continuing to lead model efforts.
   dates: "Nov 2026 - (current)"
   location: San Francisco, CA
 
 - company: World Labs
-  description: Founding Member leading pretraining efforts. Led development of <a href="https://www.worldlabs.ai/blog/atlas">Atlas</a> and <a href="https://www.worldlabs.ai/blog/rtfm">RTFM</a>. Acquired by AMD in Nov 2026.
+  title: Founding Member
+  description: Led pretraining efforts and the development of <a href="https://www.worldlabs.ai/blog/atlas">Atlas</a> and <a href="https://www.worldlabs.ai/blog/rtfm">RTFM</a>. Acquired by AMD in Nov 2026.
   dates: "Jan 2024 - Nov 2026"
   location: San Francisco, CA
 
 - company: Google
-  description: Research Scientist. Co-built the team and technologies to <a href="https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/">generate 3D assets for products on Google Search</a>.
+  title: Research Scientist
+  description: Co-built the team and technologies to <a href="https://research.google/blog/bringing-3d-shoppable-products-online-with-generative-ai/">generate 3D assets for products on Google Search</a>.
   dates: "May 2022 - Jan 2024"
   location: San Francisco, CA
 
 - company: Google
+  title: Research Intern
   description: >-
-    Research Intern on the <a href="https://blog.google/technology/research/project-starline/">Project Starline</a> team.
+    Worked on the <a href="https://blog.google/technology/research/project-starline/">Project Starline</a> team.
     Published <a href="https://nerfies.github.io">Nerfies</a> and <a href="https://hypernerf.github.io">HyperNeRF</a>.
   dates: "Jun 2020 - Sep 2021"
   location: Seattle, WA
 
 - company: NVIDIA
+  title: Robotics Research Intern
   description: >-
-    Robotics Research Intern at the <a href="https://www.nvidia.com/en-us/research/robotics/">Seattle Robotics Lab</a>.
-    Worked on <a href="https://latentfusion.github.io">LatentFusion</a>.
+    Worked on <a href="https://latentfusion.github.io">LatentFusion</a> at the
+    <a href="https://www.nvidia.com/en-us/research/robotics/">Seattle Robotics Lab</a>.
   dates: "Jul 2019 - Nov 2019"
   location: Seattle, WA
 
 - company: Amazon
-  description: >- 
-    Applied Scientist Intern on the <a href="https://amazon.com/go">Amazon Go</a> team.
-    Worked on human activity detection.
+  title: Applied Scientist Intern
+  description: >-
+    Worked on human activity detection for the <a href="https://amazon.com/go">Amazon Go</a> team.
   dates: "Jul 2017 - Sep 2017"
   location: Seattle, WA
 
 - company: Ministry of National Defense, Cyber Command
-  description: Software Engineer (mandatory military service). Worked on network monitoring software.
+  title: Software Engineer
+  description: Mandatory military service. Worked on network monitoring software.
   dates: "Oct 2013 - Jul 2015"
   location: Seoul, Korea
 
 - company: Google
-  description: Software Engineering Intern. Create document conversion system for Google Cloud Print.
+  title: Software Engineering Intern
+  description: Created a document conversion system for Google Cloud Print.
   dates: "May 2013 - Aug 2013"
   location: Mountain View, CA
 
 - company: Qualcomm
+  title: Software Engineering Intern
   description: >-
-    Software Engineering Intern. Optimized performance of JGit, reducing push times from hours to seconds.
+    Optimized performance of JGit, reducing push times from hours to seconds.
     Implemented multi-master support for Gerrit Code Review.
   dates: "May 2012 - Aug 2012"
   location: Boulder, CO

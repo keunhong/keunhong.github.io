@@ -420,6 +420,9 @@
 .k-h2 + .k-row { padding-top: 0; }
 .k-row__title { font-weight: 600; }
 .k-row__title a { text-decoration: none; }
+/* A job title follows the employer on the same line, a little smaller and
+   in the muted color, so the two read apart without a separator. */
+.k-row__role { margin-left: 4px; font-size: 0.875rem; line-height: 1; font-weight: 400; color: var(--muted); }
 .k-row__desc { font-size: 0.9375rem; line-height: var(--row); color: var(--ink-2); }
 .k-row__aside { text-align: right; white-space: nowrap; }
 
@@ -557,6 +560,7 @@
   }
   .k-row { grid-template-columns: minmax(0, 1fr) auto; gap: 12pt; padding: 3pt 0; break-inside: avoid; }
   .k-row__title { font-size: 10pt; line-height: 1.3; }
+  .k-row__role { font-size: 9pt; color: #555; }
   .k-row__desc { margin-top: 0; font-size: 9.5pt; line-height: 1.35; color: #222; }
   .k-row__desc.k-muted { color: #555; }
   .k-row__aside { text-align: right; white-space: nowrap; font: 9pt/1.3 var(--font-text); color: #444; }
