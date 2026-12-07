@@ -10,7 +10,7 @@ title: Blog
   <ul class="k-posts">
     {% for post in site.posts %}
     <li class="k-posts__item">
-      <p class="k-meta k-tabular">
+      <p class="k-meta k-meta--items k-tabular">
         <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
         {% for tag in post.tags %}<span class="k-label">{{ tag }}</span>{% endfor %}
       </p>

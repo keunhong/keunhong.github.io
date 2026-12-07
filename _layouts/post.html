@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="k-post">
   <header class="k-post__head">
-    <p class="k-meta k-tabular">
+    <p class="k-meta k-meta--items k-tabular">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
       {% for tag in page.tags %}<span class="k-label">{{ tag }}</span>{% endfor %}
     </p>

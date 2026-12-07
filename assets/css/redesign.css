@@ -2,9 +2,15 @@
  * keunhong.com: "Notebook". A white sheet on a graph-paper desk.
  *
  * Construction rules
- *   - 8px unit, 24px row. Gaps come from: 8, 16, 24, 48, 72.
- *   - Hard edges. Media gets stepped pixel corners (two 4px steps). Controls
- *     are square. Nothing is rounded, nothing casts a soft shadow.
+ *   - The structure is built on the desk's 24px grid: the sheet's edges, the
+ *     red line, the columns, media, and the rules, which sit on grid lines so
+ *     they carry on from the ruling outside the sheet. Every line of text is
+ *     one row (display lines are two), every block is a whole number of
+ *     rows, and gaps between blocks are 24, 48 or 72.
+ *   - Inside a line, spacing is set by eye: controls and labels are one row
+ *     tall but as wide as their words, 8 or 12px apart.
+ *   - Hard edges. Media gets stepped pixel corners (two 4px steps). The sheet
+ *     and controls are square. Nothing is rounded, nothing casts a soft shadow.
  *   - Pixel marks are 12x12 sprites at whole-number scale (12px or 24px).
  *   - Decoration never touches evidence: research images and videos are shown
  *     unfiltered. Dither lives on chrome (the floor and media placeholders).
@@ -14,7 +20,7 @@
  * Color legend (one job per color)
  *   --c-current   the current state: current nav item, focus ring
  *   --c-feature   representative work (marks only, never body text)
- *   --c-rail      structure: margin line and section markers
+ *   --c-rail      structure: the red line and section markers
  *   ink / ink-2 / muted / line   text, secondary text, metadata, hairlines
  *
  * Feel: --feel scales every press offset (0 turns feedback off, 2 doubles it).
@@ -42,7 +48,7 @@
   --font-title: "Instrument Serif", Georgia, serif;
   --font-label: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --font-text: "IBM Plex Sans", system-ui, sans-serif;
-  --h1-size: 3.5rem; --h1-line: 4rem;
+  --h1-size: 3rem; --h1-line: 48px;
   --label-size: 0.8125rem;
 
   --dither-px: 2;
@@ -51,11 +57,11 @@
 
   --feel: 1;
   --row: 24px;
-  --margin: 72px;     /* sheet edge to margin line */
-  --gutter: 24px;     /* margin line to writing */
+  --gutter: 48px;     /* red line (the sheet's left edge) to writing */
   --edge: 48px;       /* writing to the sheet's right edge */
-  --content-x: calc(var(--margin) + var(--gutter));
-  --sheet-max: 1008px;
+  --content-x: var(--gutter);
+  --sheet-max: 1032px; /* 43 cells: 2 + 39 writing + 2 */
+  --sheet-fixed: 168px; /* the part of the sheet that does not scale; see .k-sheet */
   --tuck: 72px;       /* how far the sheet slides under the floor */
 
   color-scheme: light;
@@ -71,7 +77,7 @@
   margin: 0;
   background: var(--desk);
   color: var(--ink);
-  font: 400 1rem/1.5rem var(--font-text);
+  font: 400 1rem/24px var(--font-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -90,7 +96,7 @@
 .k-me { font-weight: 600; color: var(--ink); }
 
 /* Labels and metadata: the typed face. */
-.k-meta, .k-label, .k-plate, .k-flag, .k-ctl, .k-nav__link, .k-brand__name, .k-h2 {
+.k-meta, .k-label, .k-flag, .k-ctl, .k-nav__link, .k-brand__name, .k-h2 {
   font-family: var(--font-label);
 }
 .k-meta { font-size: var(--label-size); line-height: var(--row); color: var(--muted); }
@@ -157,20 +163,17 @@
 .k-hover-video > video { opacity: 0; }
 .k-hover-video.is-playing > video { opacity: 1; }
 
-/* Plate: a label drawn over media needs its own ground. */
-.k-plate {
-  position: absolute; z-index: 2; top: 8px; left: 8px;
-  padding: 0 6px; font-size: 0.6875rem; line-height: 1.25rem;
-  background: var(--sheet); color: var(--ink); border: 1px solid var(--ink);
-}
-
+/* A label is one row tall and boxed. */
 .k-label {
-  display: inline-block; padding: 0 6px;
-  font-size: 0.75rem; line-height: 1.25rem;
+  display: inline-block; flex: none; height: var(--row); padding: 0 6px; box-sizing: border-box;
+  font-size: 0.75rem; line-height: calc(var(--row) - 2px); text-align: center; white-space: nowrap;
   color: var(--ink-2); border: 1px solid var(--line-strong);
 }
 .k-label--strong { color: var(--ink); border-color: var(--ink); font-weight: 600; }
-.k-meta .k-label { margin-left: 8px; }
+
+/* A line of metadata items. */
+.k-meta--items { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.k-meta--items > time { display: inline-block; flex: none; }
 
 /* ===================================================================== */
 /* Controls and feel                                                      */
@@ -188,41 +191,52 @@
 }
 .k-press.is-pressed > .k-ctl__face { transform: translateY(calc(var(--feel) * 2px)); transition: none; }
 
+/* Controls are one row tall. */
 .k-ctl {
-  height: 32px; padding: 0 12px; align-items: center; box-sizing: border-box;
+  flex: none; height: var(--row); padding: 0 11px; align-items: center; justify-content: center;
+  box-sizing: border-box; white-space: nowrap;
   font-size: var(--label-size); line-height: 1;
   background: var(--sheet); border: 1px solid var(--line-strong);
 }
-.k-ctl--sm { height: 28px; padding: 0 10px; font-size: 0.75rem; }
+.k-ctl--sm { font-size: 0.75rem; }
 @media (hover: hover) {
   .k-ctl:hover { background: var(--panel); border-color: var(--ink); }
 }
 .k-ctl.is-pressed { background: var(--panel); border-color: var(--ink); }
 
-.k-ctls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.k-ctls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--row); }
+.k-ctls li, .k-pub__links li, .k-footer__links li { display: flex; }
 
 /* ===================================================================== */
 /* The sheet: one page of loose-leaf on a graph-paper desk                */
 /* ===================================================================== */
 /*
- * Header, content and footer are all written on the same sheet. Its
- * columns, left to right:
- *   margin    --margin   kept clear; only the cube sits here
- *   rail      2px        the red margin line, full height
+ * Header, content and footer are all written on the same sheet. There is
+ * no margin: the red line is the sheet's left edge, right against the graph
+ * paper. Left to right:
+ *   rail      2px        the red line, full height
  *   gutter    --gutter   space between the line and the writing
  *   content              everything else, up to --edge from the right
- * The double rule under the header and over the footer runs edge to edge
- * and crosses the margin line, as on an engineering pad.
+ *
+ * Everything sits on the desk's 24px grid. The sheet is always an odd
+ * number of cells wide, so its edges (and the red line) land on grid lines,
+ * and the writing is laid out in whole cells: four highlight columns of
+ * 9 cells with 1-cell gaps at full width. The sheet's top sits on a grid
+ * line too, and its first row is a strip of punched holes, one every
+ * other cell, like paper torn from a pad.
  */
 
-.k-desk { position: relative; isolation: isolate; padding-top: 24px; }
+/* An even number of pixels wide, so its center (where the grid and the
+   sheet are centered) is a whole pixel and lines never fall between two. */
+.k-desk { position: relative; isolation: isolate; padding-top: 24px; width: round(down, 100%, 2px); }
 .k-desk::before {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
-  /* Grid lines are centered on the page, so the sheet's edges (a whole
-     number of cells wide) land exactly on them. */
+  /* At 50% a 24px tile is centered on the page, so its lines fall half a
+     cell either side of the center: exactly where the edges of a centered
+     sheet an odd number of cells wide fall. */
   background:
-    linear-gradient(var(--grid) 1px, transparent 1px) calc(50% + 12px) 0 / 24px 24px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) calc(50% + 12px) 0 / 24px 24px;
+    linear-gradient(var(--grid) 1px, transparent 1px) 50% 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 24px 24px;
   /* Organic edge: a union of soft, irregular blobs, so the paper fades in
      on every side like a little world of its own. */
   --blobs:
@@ -241,21 +255,34 @@
 
 .k-sheet {
   position: relative; z-index: 1;
-  max-width: var(--sheet-max); margin: 0 auto;
-  padding: 0 var(--edge) 0 var(--content-x);
+  /* The sheet narrows in steps of four cells, one per highlight column, so
+     the columns stay whole cells wide; --sheet-fixed is the part that does
+     not step (gutter, right edge and the three gaps between columns). It
+     always leaves at least a cell of desk on each side. */
+  width: min(var(--sheet-max), calc(100% - 48px));
+  width: min(var(--sheet-max), calc(round(down, 100% - 48px - var(--sheet-fixed), 96px) + var(--sheet-fixed)));
+  margin: 0 auto;
+  padding: var(--row) var(--edge) 0 var(--content-x);
   background: var(--sheet);
   box-sizing: border-box;
 }
-/* The margin line, drawn over the ruling it crosses. */
+/* The top row: an 8px hole in the middle of every other cell, starting and
+   ending with a hole (the sheet is an odd number of cells wide). The holes
+   are drawn in the desk's ruling color. */
+.k-sheet::before {
+  content: ""; position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: var(--row);
+  background: linear-gradient(90deg, transparent 8px, var(--grid) 8px 16px, transparent 16px) 0 8px / 48px 8px repeat-x;
+  pointer-events: none;
+}
+/* The red line, drawn over the ruling it crosses. */
 .k-sheet::after {
-  content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: var(--margin);
+  content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: 0;
   width: 2px; background: var(--c-rail); pointer-events: none;
 }
 .k-main { padding-top: 48px; }
 
-/* Ruling. Hairlines between items run from the margin line to the sheet's
-   edge and leave the margin clear; only the header and footer rules cross
-   the whole sheet. */
+/* Ruling. Each rule is 1px drawn just below a grid line, like the desk's
+   own lines, and runs from the red line to the sheet's right edge. */
 .k-nav::after, .k-footer::before,
 .k-pub + .k-pub::after, .k-row + .k-row::after, .k-posts__item + .k-posts__item::after,
 .k-cvhead::after, .k-post__foot::before {
@@ -263,36 +290,36 @@
   height: 1px; background: var(--line); pointer-events: none;
 }
 .k-pub + .k-pub::after, .k-row + .k-row::after, .k-posts__item + .k-posts__item::after, .k-post__foot::before { top: 0; }
-.k-cvhead::after { bottom: 0; }
-/* Header and footer close with a double rule. */
+.k-cvhead::after { top: 100%; }
+/* Header and footer close with a double rule; its first line is on the
+   grid line. */
 .k-nav::after, .k-footer::before {
-  left: calc(-1 * var(--content-x));
   height: 3px; background: none; box-sizing: border-box;
   border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
 }
-.k-nav::after { bottom: 0; }
+.k-nav::after { top: 100%; }
 .k-footer::before { top: 0; }
 
 /* ===================================================================== */
 /* Header                                                                 */
 /* ===================================================================== */
 
+/* Three rows under the punched strip: the header sits in the middle one. */
 .k-nav {
   position: relative; height: 72px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--row);
 }
-/* The cube sits in the margin; the name starts on the writing line. */
-.k-brand { align-items: center; margin-left: calc(-1 * var(--content-x)); }
-.k-brand .k-ctl__face {
-  display: grid; grid-template-columns: var(--margin) auto; column-gap: calc(var(--gutter) + 2px);
-  align-items: center;
-}
-.k-brand .k-sprite { justify-self: center; }
-.k-brand__name { font-size: var(--label-size); font-weight: 600; color: var(--ink); }
+/* The cube fills the first cell of the writing, with the name beside it. */
+.k-brand { align-items: center; height: var(--row); }
+.k-brand .k-ctl__face { gap: 12px; }
+.k-brand__name { font-size: var(--label-size); line-height: var(--row); font-weight: 600; color: var(--ink); }
 
-.k-nav__list { display: flex; gap: 4px; margin-right: -10px; }
+/* The last link's words end on the writing's right edge. */
+.k-nav__list, .k-nav__list li { display: flex; }
+.k-nav__list { gap: 4px; margin-right: -12px; }
 .k-nav__link {
-  height: 32px; padding: 0 10px; align-items: center;
+  flex: none; height: var(--row); padding: 0 12px; align-items: center; justify-content: center;
+  box-sizing: border-box; white-space: nowrap;
   font-size: var(--label-size); color: var(--muted);
   border-bottom: 2px solid transparent;
 }
@@ -311,25 +338,28 @@
 }
 
 .k-h2 {
-  position: relative; margin: 0 0 24px;
-  font-size: 1.375rem; line-height: 2rem; font-weight: 600; color: var(--ink);
+  position: relative; margin: 0 0 var(--row);
+  font-size: 1.25rem; line-height: var(--row); font-weight: 600; color: var(--ink);
 }
 .k-h2__num { margin-right: 12px; font-weight: 400; color: var(--muted); }
-/* Each section is marked by a thicker block on the margin line. */
+/* Each section is marked by a thicker block on the red line, one row tall,
+   flush with the sheet's edge. */
 .k-h2::before {
-  content: ""; position: absolute; z-index: 3; top: 4px; left: calc(-1 * var(--gutter) - 3px);
-  width: 8px; height: 24px; background: var(--c-rail);
+  content: ""; position: absolute; z-index: 3; top: 0; left: calc(-1 * var(--gutter));
+  width: 8px; height: var(--row); background: var(--c-rail);
 }
 
 /* ===================================================================== */
 /* Hero                                                                   */
 /* ===================================================================== */
 
-.k-hero { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 48px; align-items: start; }
-.k-portrait { width: 216px; height: 216px; background: var(--panel); }
+/* The portrait sits over the first highlight column and the text starts on
+   the second. */
+.k-hero { display: grid; grid-template-columns: calc((100% - 72px) / 4) minmax(0, 1fr); gap: 24px; align-items: start; }
+.k-portrait { width: 100%; height: auto; aspect-ratio: 1 / 1; background: var(--panel); }
 
-.k-bio { margin-top: 24px; max-width: 62ch; font-size: 1.0625rem; line-height: 1.75rem; color: var(--ink-2); }
-.k-bio p + p { margin-top: 16px; }
+.k-bio { margin-top: var(--row); max-width: 62ch; font-size: 1.0625rem; line-height: var(--row); color: var(--ink-2); }
+.k-bio p + p { margin-top: var(--row); }
 
 /* ===================================================================== */
 /* Sections                                                               */
@@ -341,83 +371,110 @@
 
 /* Highlights */
 .k-hls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.k-hl__media { aspect-ratio: 1 / 1; margin-bottom: 8px; }
-.k-hl__title { margin: 0; font-family: var(--font-text); font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
+/* The media is a square of whole cells; the caption is written on the rows
+   below it. */
+.k-hl__media { aspect-ratio: 1 / 1; }
+.k-hl__title { margin: 0; font-family: var(--font-text); font-size: 1rem; line-height: var(--row); font-weight: 600; }
 .k-hl__title a { text-decoration: none; }
 @media (hover: hover) { .k-hl__title a:hover { text-decoration: underline; } }
-.k-hl__desc { margin-top: 4px; font-size: 0.875rem; line-height: 1.375rem; color: var(--muted); }
+.k-hl__desc { font-size: 0.875rem; line-height: var(--row); color: var(--muted); }
 .k-hl__desc a { color: inherit; }
 
 /* Publications */
 .k-pub { position: relative; display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; padding: 24px 0; }
 .k-pubs > .k-pub:first-child { padding-top: 0; }
 .k-pub__thumb { width: 168px; height: 168px; }
-/* Representative work is highlighted across the page, from the margin line
-   to the sheet's edge. */
+/* Representative work is highlighted across the page, from the red line to
+   the sheet's edge. */
 .k-pub--rep { isolation: isolate; }
 .k-pub--rep::before {
   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0;
   left: calc(-1 * var(--gutter)); right: calc(-1 * var(--edge)); background: var(--feature-wash);
 }
-.k-pubs > .k-pub--rep:first-child::before { top: -16px; }
-.k-flag { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: var(--label-size); line-height: var(--row); color: var(--ink); }
-.k-pub__title { margin: 0; font-family: var(--font-text); font-size: 1.125rem; line-height: 1.5rem; font-weight: 600; }
+.k-pubs > .k-pub--rep:first-child::before { top: calc(-1 * var(--row)); }
+.k-flag { display: flex; align-items: center; gap: 8px; font-size: var(--label-size); line-height: var(--row); color: var(--ink); }
+.k-pub__title { margin: 0; font-family: var(--font-text); font-size: 1.125rem; line-height: var(--row); font-weight: 600; }
 .k-pub__title a { text-decoration: none; }
 @media (hover: hover) { .k-pub__title a:hover { text-decoration: underline; } }
-.k-pub__authors { margin-top: 4px; font-size: 0.9375rem; line-height: 1.5rem; color: var(--ink-2); }
+.k-pub__authors { font-size: 0.9375rem; line-height: var(--row); color: var(--ink-2); }
 .k-pub__authors a { text-decoration-color: transparent; }
 @media (hover: hover) { .k-pub__authors a:hover { text-decoration-color: currentColor; } }
-.k-pub__venue { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.k-pub__desc { margin-top: 8px; font-size: 0.9375rem; line-height: 1.5rem; color: var(--ink-2); max-width: 68ch; }
-.k-pub__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.k-pub__venue { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.k-pub__desc { font-size: 0.9375rem; line-height: var(--row); color: var(--ink-2); max-width: 68ch; }
+.k-pub__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--row); }
 
 /* ===================================================================== */
 /* CV, blog, post                                                         */
 /* ===================================================================== */
 
-.k-cvhead { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 24px; }
-.k-cvhead__role { margin-top: 8px; font-size: 1.125rem; color: var(--ink-2); }
-.k-cvhead__contact { text-align: right; font-family: var(--font-label); font-size: var(--label-size); line-height: var(--row); }
-.k-cvhead__contact a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink-2); }
+.k-cvhead { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: var(--row); padding-bottom: var(--row); }
+.k-cvhead__role { font-size: 1.125rem; line-height: var(--row); color: var(--ink-2); }
+.k-cvhead__contact { font-family: var(--font-label); font-size: var(--label-size); line-height: var(--row); }
+.k-cvhead__contact li { display: flex; justify-content: flex-end; }
+.k-cvhead__contact a { display: flex; align-items: center; gap: 8px; height: var(--row); text-decoration: none; color: var(--ink-2); }
 @media (hover: hover) { .k-cvhead__contact a:hover { color: var(--ink); } }
 .k-section--cv { margin-top: 48px; }
 
-.k-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding: 12px 0; }
+/* Rows are ruled a cell above and below their text, like publications. */
+.k-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--row); padding: var(--row) 0; }
 .k-h2 + .k-row { padding-top: 0; }
 .k-row__title { font-weight: 600; }
 .k-row__title a { text-decoration: none; }
-.k-row__desc { margin-top: 2px; font-size: 0.9375rem; line-height: 1.5rem; color: var(--ink-2); }
+.k-row__desc { font-size: 0.9375rem; line-height: var(--row); color: var(--ink-2); }
 .k-row__aside { text-align: right; white-space: nowrap; }
 
-.k-posts__item { position: relative; padding: 24px 0; }
+.k-posts__item { position: relative; padding: var(--row) 0; }
 .k-posts__item:first-child { padding-top: 0; }
-.k-posts__title { margin: 4px 0 0; font-family: var(--font-text); font-size: 1.375rem; line-height: 2rem; font-weight: 600; }
+.k-posts__title { margin: 0; font-family: var(--font-text); font-size: 1.25rem; line-height: var(--row); font-weight: 600; }
 .k-posts__title a { text-decoration: none; }
-.k-posts__desc { margin-top: 8px; color: var(--ink-2); }
+.k-posts__desc { color: var(--ink-2); }
 
 .k-post__head { margin-bottom: 48px; }
-.k-post__head .k-meta { margin-bottom: 8px; }
-.k-h1--post { font-size: calc(var(--h1-size) * 0.8); line-height: calc(var(--h1-line) * 0.85); }
-.k-post__foot { position: relative; margin-top: 72px; padding-top: 24px; }
+.k-h1--post { font-size: 2.25rem; line-height: 48px; }
+.k-post__foot { position: relative; margin-top: 72px; padding-top: var(--row); }
+
+/* Prose: one row per line, one blank row between blocks. Blocks that are
+   not plain text (code, display math, images) are padded to whole rows by
+   site.js. */
 .k-prose {
   --tw-prose-body: var(--ink-2); --tw-prose-headings: var(--ink); --tw-prose-links: var(--ink);
   --tw-prose-bold: var(--ink); --tw-prose-counters: var(--muted); --tw-prose-bullets: var(--muted);
   --tw-prose-hr: var(--line); --tw-prose-quotes: var(--ink-2); --tw-prose-quote-borders: var(--line-strong);
   --tw-prose-code: var(--ink); --tw-prose-pre-bg: var(--panel); --tw-prose-pre-code: var(--ink);
   --tw-prose-th-borders: var(--line); --tw-prose-td-borders: var(--line);
-  font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.75rem; max-width: 68ch;
+  font-family: var(--font-text); font-size: 1.0625rem; line-height: var(--row); max-width: 68ch;
 }
-.k-prose h1, .k-prose h2, .k-prose h3 { font-family: var(--font-label); font-weight: 600; }
+.k-prose > * { margin-top: 0; margin-bottom: 0; box-sizing: border-box; }
+.k-prose > * + * { margin-top: var(--row); }
+.k-prose > :is(h1, h2, h3, h4) + * { margin-top: 0; }
+.k-prose > * + :is(h1, h2, h3, h4) { margin-top: 48px; }
+.k-prose :is(h1, h2, h3, h4) { font-family: var(--font-label); font-weight: 600; font-size: 1.125rem; line-height: var(--row); margin-bottom: var(--row); }
+.k-prose h1 { font-size: 1.25rem; }
+.k-prose :is(ul, ol) { padding-left: var(--row); }
+.k-prose ul { list-style: square; }
+.k-prose :is(li, li p) { margin: 0; line-height: var(--row); }
 .k-prose pre, .k-prose code { font-family: var(--font-label); }
-.k-prose pre { border-radius: 0; border: 1px solid var(--line); }
+/* Inline code in another face must not stretch the line past one row. */
+.k-prose code { font-size: 0.875em; line-height: 1; }
+.k-prose pre code { font-size: inherit; line-height: inherit; }
+.k-prose pre {
+  padding: var(--row); border-radius: 0; border: 0; box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.8125rem; line-height: var(--row);
+}
+.k-prose blockquote { padding: 0 0 0 var(--row); }
+.k-prose :is(blockquote p, pre, figure, img, video, table) { margin-top: 0; margin-bottom: 0; }
+/* Display math keeps the one-row gap like any other block (MathJax adds its
+   own 1em margins otherwise). */
+.k-prose > mjx-container[jax][display="true"] { margin: var(--row) 0 0; }
+.k-prose hr { height: var(--row); border: 0; background: linear-gradient(var(--line), var(--line)) 0 0 / 100% 1px no-repeat; }
 
 /* ===================================================================== */
 /* Footer and floor                                                       */
 /* ===================================================================== */
 
 .k-footer {
-  position: relative; margin-top: 72px; padding: 24px 0 calc(var(--tuck) + 32px);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative; margin-top: 72px; padding: var(--row) 0 calc(var(--tuck) + var(--row));
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--row);
 }
 .k-footer__links { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -434,29 +491,24 @@
 @media (max-width: 960px) {
   .k-hls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 1056px) {
-  /* Keep a strip of desk visible beside the sheet. */
-  .k-sheet { margin: 0 24px; }
-}
 @media (max-width: 760px) {
-  :root { --margin: 32px; --gutter: 12px; --edge: 16px; --h1-size: 2.5rem; --h1-line: 3rem; }
-  .k-desk { padding-top: 16px; }
-  .k-sheet { margin: 0 8px; }
-  .k-nav { height: 64px; }
+  :root { --gutter: 24px; --edge: 24px; --h1-size: 2.5rem; }
+  /* An odd number of cells, leaving at least half a cell of desk each side. */
+  .k-sheet { width: calc(round(down, 100% - 24px, 48px) + 24px); }
   .k-brand__name { display: none; }
-  .k-main { padding-top: 24px; }
-  .k-hero { grid-template-columns: 1fr; gap: 24px; }
+  .k-main { padding-top: var(--row); }
+  .k-hero { grid-template-columns: 1fr; gap: var(--row); }
   .k-portrait { width: 168px; height: 168px; }
-  .k-pub { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; }
+  .k-pub { grid-template-columns: 96px minmax(0, 1fr); }
   .k-pub__thumb { width: 96px; height: 96px; }
   .k-cvhead { flex-direction: column; align-items: flex-start; }
-  .k-cvhead__contact { text-align: left; }
-  .k-row { grid-template-columns: 1fr; gap: 4px; }
+  .k-cvhead__contact li { justify-content: flex-start; }
+  .k-row { grid-template-columns: 1fr; gap: 0; }
   .k-row__aside { text-align: left; white-space: normal; }
-  .k-footer { margin-top: 48px; padding-bottom: calc(var(--tuck) + 16px); }
+  .k-footer { margin-top: 48px; }
+  .k-h1--post { font-size: 2rem; }
 }
 @media (max-width: 480px) {
-  .k-hls { gap: 16px; }
   .k-hl__desc { display: none; }
 }
 
@@ -477,14 +529,14 @@
 
 @media print {
   /* No chrome. Pseudo-elements inside the sheet are all decoration. */
-  .k-nav, .k-footer, .k-floor, .k-desk::before, .k-sheet::after,
+  .k-nav, .k-footer, .k-floor, .k-desk::before, .k-sheet::before, .k-sheet::after,
   .k-h2__num, .k-sprite, .k-ctls, .k-pub__links, .k-post__foot { display: none !important; }
   .k-sheet *::before, .k-sheet *::after { content: none !important; }
 
   :root, .k-body, .k-desk, .k-sheet { background: #fff !important; }
   .k-body { color: #000; font: 10pt/1.35 var(--font-text); }
   .k-desk, .k-main { padding: 0; }
-  .k-sheet { padding: 0; margin: 0; max-width: none; clip-path: none; }
+  .k-sheet { width: auto; padding: 0; margin: 0; max-width: none; clip-path: none; }
   .k-body a { color: inherit; text-decoration: none; }
   .k-meta, .k-label, .k-flag, .k-h2 { font-family: var(--font-text); }
   .k-muted, .k-meta { color: #444; }
@@ -495,7 +547,8 @@
   .k-cvhead .k-h1 { font-size: 24pt; line-height: 1.1; }
   .k-cvhead__role { margin-top: 2pt; font-size: 11pt; color: #222; }
   .k-cvhead__contact { text-align: right; font: 9pt/1.4 var(--font-text); }
-  .k-cvhead__contact a { color: #000; gap: 0; }
+  .k-cvhead__role { line-height: 1.3; }
+  .k-cvhead__contact a { color: #000; gap: 0; height: auto; }
   .k-section--cv { margin-top: 12pt; }
   .k-section--cv .k-h2 {
     margin: 0 0 4pt; padding-bottom: 2pt; border-bottom: 0.5pt solid #999;
