@@ -16,7 +16,9 @@
 {% if page.math %}
 <script>
 MathJax = {
-  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+  // Typeset math changes block heights; site.js re-snaps them to the grid.
+  startup: { pageReady: function () { return MathJax.startup.defaultPageReady().then(function () { window.dispatchEvent(new Event("k:typeset")); }); } }
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>

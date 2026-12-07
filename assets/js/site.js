@@ -19,6 +19,35 @@
   ["pointerup", "pointercancel", "dragstart"].forEach(function (t) { document.addEventListener(t, clearPress); });
   window.addEventListener("blur", clearPress);
 
+  /* ---------- The grid ---------- */
+  // Prose blocks whose height the text does not set (code, display math,
+  // images) are padded to whole rows, so the blocks after them stay on the
+  // desk's 24px rows.
+  var ROW = 24;
+
+  function snapToGrid() {
+    var blocks = document.querySelectorAll(".k-prose > *");
+    blocks.forEach(function (el) { el.style.minHeight = ""; });
+    // Read everything, then write, so the page lays out once.
+    var heights = Array.prototype.map.call(blocks, function (el) { return el.getBoundingClientRect().height; });
+    blocks.forEach(function (el, i) {
+      var h = Math.ceil(heights[i] / ROW - 0.02) * ROW;
+      if (h !== heights[i]) el.style.minHeight = h + "px";
+    });
+  }
+
+  var snapQueued = false;
+  function queueSnap() {
+    if (snapQueued) return;
+    snapQueued = true;
+    requestAnimationFrame(function () { snapQueued = false; snapToGrid(); });
+  }
+  snapToGrid();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snapToGrid);
+  window.addEventListener("load", snapToGrid);
+  window.addEventListener("resize", queueSnap);
+  window.addEventListener("k:typeset", snapToGrid);
+
   /* ---------- Media placeholders ---------- */
   // Mark each media frame once its image or video has a frame to show, so
   // the dithered placeholder behind it can be dropped.

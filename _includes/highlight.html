@@ -7,9 +7,8 @@
     {% else %}
     <img src="{{ '/images/' | append: include.h.image | relative_url }}" alt="" loading="lazy">
     {% endif %}
-    <span class="k-plate">{{ include.h.organization }}</span>
   </a>
-  <p class="k-meta k-tabular">{{ include.h.date }}</p>
+  <p class="k-meta k-tabular">{{ include.h.organization }}, {{ include.h.date }}</p>
   <h3 class="k-hl__title"><a href="{{ include.h.url }}" target="_blank" rel="noopener">{{ include.h.title }}</a></h3>
   <p class="k-hl__desc">{{ include.h.description }}</p>
 </article>
