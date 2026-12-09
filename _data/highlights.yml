@@ -1,3 +1,12 @@
+- id: atlas-paper-dec-2026
+  title: "Atlas: Autoregressive View Synthesis from Reconstruction to Generation"
+  organization: "World Labs"
+  date: "December 2026"
+  description: "The Atlas technical report: one autoregressive model for both reconstruction and generation."
+  url: "https://worldlabs.ai/blog/atlas-paper"
+  image: "atlas-paper-before.jpg"
+  video: "atlas-paper-after.mp4"
+
 - id: frameboy-nov-2026
   title: "Frameboy: Atlas in Real-time"
   organization: "World Labs"
@@ -6,12 +15,3 @@
   url: "https://www.worldlabs.ai/blog/atlas-realtime"
   image: "frameboy-before.png"
   video: "frameboy-after.mp4"
-
-- id: atlas-sep-2026
-  title: "Atlas: A World Model for Spatial Intelligence"
-  organization: "World Labs"
-  date: "September 2026"
-  description: "An omni world model for spatial intelligence."
-  url: "https://www.worldlabs.ai/blog/atlas"
-  image: "atlas-before.png"
-  video: "atlas-after.mp4"
