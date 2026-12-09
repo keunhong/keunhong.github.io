@@ -66,7 +66,7 @@ title: CV - Keunhong Park
       <p class="k-row__desc">
         {% for author_id in publication.authors %}
           {% assign author = site.data.authors[author_id] %}
-          {% if author.is_me %}<strong class="k-me">{{ author.first_name | slice: 0 }}. {{ author.last_name }}</strong>{% else %}<a href="{{ author.website }}">{{ author.first_name | slice: 0 }}. {{ author.last_name }}</a>{% endif %}{% unless forloop.last %}, {% endunless %}
+          {% if author.is_me %}<strong class="k-me">{{ author.first_name | slice: 0 }}. {{ author.last_name }}</strong>{% elsif author.website %}<a href="{{ author.website }}">{{ author.first_name | slice: 0 }}. {{ author.last_name }}</a>{% else %}<span>{{ author.first_name | slice: 0 }}. {{ author.last_name }}</span>{% endif %}{% unless forloop.last %}, {% endunless %}{% if forloop.last and publication.et_al %}, et al.{% endif %}
         {% endfor %}
       </p>
       <p class="k-row__desc k-muted">{{ publication.description }}</p>

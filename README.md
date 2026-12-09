@@ -16,11 +16,16 @@ The home page and CV are built from the files in `_data`:
 - `industry_research.yml`: research released by a company rather than through
   peer review, such as model launches and research blog posts. Each entry has
   `title`, `organization`, `year`, `url`, `description` and `image`, plus
-  optional `image_mouseover` (a video shown on hover) and `role`.
+  optional `image_mouseover` (a video shown on hover) and `role`. The `url`
+  button reads "Read more" unless `url_label` says otherwise. An entry with a
+  paper can also link it with `project_page`, `pdf` and `arxiv`, as in
+  `publications.yml`.
 - `publications.yml`: peer-reviewed papers and preprints only. Each entry has
   `title`, `authors` (ids from `authors.yml`), `venue`, `description`,
   `project_page` and `image`, plus optional `image_mouseover`, `arxiv`,
-  `github`, `role` and `awards`.
+  `pdf` (a PDF link for papers not on arXiv), `github`, `role` and `awards`.
+  For a long author list, list the first authors and add `et_al: true` to
+  end the list with "et al.".
 
 ## Representative works
 

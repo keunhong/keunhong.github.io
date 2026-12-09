@@ -21,7 +21,13 @@
     <p class="k-pub__desc">{{ r.description }}</p>
 
     <ul class="k-pub__links">
-      <li><a class="k-ctl k-ctl--sm k-press" href="{{ r.url }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="globe"></span>Read more</span></a></li>
+      {% if r.project_page %}<li><a class="k-ctl k-ctl--sm k-press" href="{{ r.project_page }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="globe"></span>Project</span></a></li>{% endif %}
+      {% if r.pdf %}<li><a class="k-ctl k-ctl--sm k-press" href="{{ r.pdf }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="paper"></span>PDF</span></a></li>{% endif %}
+      {% if r.arxiv %}
+      <li><a class="k-ctl k-ctl--sm k-press" href="https://arxiv.org/pdf/{{ r.arxiv }}.pdf"><span class="k-ctl__face"><span class="k-sprite" data-sprite="paper"></span>PDF</span></a></li>
+      <li><a class="k-ctl k-ctl--sm k-press" href="https://arxiv.org/abs/{{ r.arxiv }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="arrow"></span>arXiv</span></a></li>
+      {% endif %}
+      <li><a class="k-ctl k-ctl--sm k-press" href="{{ r.url }}"><span class="k-ctl__face"><span class="k-sprite" data-sprite="{% if r.url_label %}pencil{% else %}globe{% endif %}"></span>{{ r.url_label | default: "Read more" }}</span></a></li>
     </ul>
   </div>
 </article>

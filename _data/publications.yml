@@ -1,3 +1,60 @@
+- id: atlas-paper
+  representative: true
+  title: "Atlas: Autoregressive View Synthesis from Reconstruction to Generation"
+  venue: "Technical Report, 2026"
+  description: "A 14B autoregressive diffusion model that treats reconstruction and generation as one view-synthesis task, generating each frame conditioned on all the frames before it."
+  project_page: "https://worldlabs.ai/blog/atlas-paper"
+  arxiv: 2612.12474
+  image: atlas-paper-before.jpg
+  image_mouseover: atlas-paper-after.mp4
+  role: "Project Lead"
+  authors:
+    - keunhong
+    - jcjohnson
+    - bmild
+    - panini-bhamidipati
+    - jason-bunk
+    - minhao-chen
+    - zeyi-chen
+    - jen-hao-cheng
+    - karan-desai
+    - mohamed-el-banani
+    - raghav-garg
+    - nikunj-gupta
+    - winnie-lin
+    - baqiao-liu
+    - bailey-miller
+    - eryn-qian
+    - katja-schwarz
+    - gowthami-somepalli
+    - chris-wendler
+    - chao-yuan-wu
+    - chongjie-ye
+    - hao-zhang
+    - bingbing-zhuang
+    - daniel-chao
+    - mukesh-hira
+    - yi-hua
+    - eunjae-kim
+    - neilson-koerner-safrata
+    - oscar-lorentzon
+    - anushka-sagar
+    - joned-sarwar
+    - madhumitha-sivaraj
+    - vibhaa-sivaraman
+    - andreas-sundquist
+    - zach-teed
+    - david-tian
+    - jos-van-der-westhuizen
+    - yunhua-zhang
+    - yufeng-zhou
+    - martin-casado
+    - bduisterhof
+    - sheldon-lewis
+    - alexander-mcneilly
+    - david-pantera
+    - li-fei-fei
+
 - id: modality-forcing
   title: "Modality Forcing for Scalable Spatial Generation"
   venue: "arXiv, 2026"
